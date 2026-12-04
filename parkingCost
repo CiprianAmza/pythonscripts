@@ -1,0 +1,20 @@
+function parkingCost(timeIn, timeOut) {
+  let [a, b] = timeIn.split(":").map(x => parseInt(x));
+  let [c, d] = timeOut.split(":").map(x => parseInt(x));
+  
+  let min = (c - a) * 60 + (d-b);
+   if (min < 0) min += 1440;
+  min = Math.ceil(min / 10) * 10;
+  let ans = 0;
+  let diff = (120 - 30) - min
+  if (min <= 30) return 0;
+  min -= 30;
+  diff += 30;
+  if (diff <= 0) {
+    ans += 9;
+    min -= 90;
+  } else {
+    return min / 10;
+  }
+  return ans + min / 10 * 2;
+}
