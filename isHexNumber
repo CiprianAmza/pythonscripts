@@ -1,0 +1,6 @@
+public class StringUtils {
+  
+  public static boolean isHexNumber(String s) {
+    return s != null && s.matches("(?i)(0x)?[0-9a-f]+");
+  }
+}
