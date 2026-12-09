@@ -17,4 +17,4 @@ def berlin_clock(time):
     ans = [z, "R" * a + "O" * (4 - a), "R" * b + "O" * (4 - b), "".join(d), "Y" * e + "O" * (4 - e)]
     
     return "\n".join(ans)
-    
+-
