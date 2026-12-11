@@ -1,0 +1,26 @@
+function cookingTime(weight){
+
+  if (weight <= 0 ) {
+    return "There is no chicken!";
+  }
+  let ans = Math.ceil((weight / 0.45 * 20 + 20) / 5) * 5;
+  
+  let hours = Math.floor(ans / 60);
+  let minutes = ans % 60;
+  
+  let h = hours + " hr";
+  if (hours > 1) h += "s";
+  
+  let m = minutes + " min";
+  if (m != 1) m += "s";
+  
+  if (hours < 1) {
+    return m;
+  } else {
+    if (minutes > 0) {
+      return h + " " + m;
+    } else {
+      return h;
+    }
+  }
+}
