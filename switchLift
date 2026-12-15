@@ -1,0 +1,16 @@
+function switchLift(status,n){
+  
+    let a = n % 2 !== 0 ? Math.abs(status.A - n) : Infinity;
+    let b = n % 2 === 0 || n === 1 ? Math.abs(status.B - n) : Infinity;
+    let c = Math.abs(status.C - n)
+    if (Object.values(status).filter(x => x === n).length > 1) return "";
+    let m = Math.min(a, b, c);
+    let ans = "";
+    for (let [k, v] of [[a, "A"], [b, "B"], [c, "C"]]) {
+      if (k === m) {
+        ans += v;
+      }
+    }
+  
+    return ans;
+}
