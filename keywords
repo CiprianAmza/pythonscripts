@@ -1,0 +1,2 @@
+keywords = set("from import in lambda not or pass return assert def with yield try if True False None nonlocal global while for else and as async await break class continue is del elif except finally raise".split(" "))
+# 35 are needed
