@@ -1,0 +1,12 @@
+let CACHE = {};
+function recurrence(base, formula, term) {
+  
+  let key = base + "," + formula + "," + term;
+  if (CACHE[key] !== undefined) {
+    return CACHE[key];
+  }
+  if (term === 1) return base;
+  
+  CACHE[key] = formula(recurrence(base, formula, term - 1));
+  return CACHE[key];
+}
