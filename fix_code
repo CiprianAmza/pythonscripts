@@ -1,0 +1,12 @@
+def fix_code(isbn):
+    
+    s, k, ind = 0, 10, -1
+
+    for v in isbn:
+        if v == "X":    v = 10
+        elif v == "?":  v, ind = 0, k
+        s += int(v) * k
+        k -= 1
+    for i in range(11):
+        if (s + i*ind) % 11 == 0:
+            return str(i) if i != 10 else "X"
