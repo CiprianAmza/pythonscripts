@@ -1,0 +1,16 @@
+# return the number of sigfigs in the passed in string "number".
+def number_of_sigfigs(number):
+    
+    v = ""
+    for n in number:
+        if n == "0" and v in ("", "."):
+            continue
+        v += n
+    
+    while v and "." not in v and v[-1] == "0":
+        v = v[:-1]
+        
+    if v == ".":
+        return 1
+    
+    return len(v) - [0, 1]["." in v]
