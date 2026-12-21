@@ -1,0 +1,20 @@
+const transform = (s) => {
+  
+  let m = {};
+  for (let el of s) {
+    if (m[el] === undefined) {
+      m[el] = 1;
+    } else {
+      m[el]++;
+    }
+  }
+  
+  let ss = new Set();
+  let ans = "";
+  for (let el of s) {
+    if (ss.has(el)) continue;
+    ans += el + (m[el] > 1 ? m[el] : "");
+    ss.add(el);
+  }
+  return ans;
+}
