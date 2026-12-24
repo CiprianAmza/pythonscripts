@@ -1,0 +1,14 @@
+function detectInt(...funcs) {
+  
+  for (let i = 1; i < 100000; i++) {
+    let v = true;
+    for (let func of funcs) {
+      if (!func(i)) v = false;
+    } 
+    if (v) return i;
+  }
+  
+  if (funcs === undefined) {
+    return 1;
+  }
+}
