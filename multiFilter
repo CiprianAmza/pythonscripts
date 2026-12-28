@@ -1,0 +1,8 @@
+var multiFilter = function(){
+  let f = Array.prototype.slice.call(arguments);
+	return function(x){
+    return f.every(function(f2) {
+      return f2(x)
+    })
+  }; // change it for your code
+};
