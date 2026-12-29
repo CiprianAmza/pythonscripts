@@ -1,0 +1,5 @@
+function max(data, accessor) {
+  
+  return Math.max(...data.map(it => accessor ? accessor(it) : it))
+
+}
