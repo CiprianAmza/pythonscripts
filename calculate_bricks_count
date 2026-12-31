@@ -1,0 +1,8 @@
+def calculate_bricks_count(width, height):
+    
+    r, b = height // 5, width // 60
+    
+    comb = r - (r+2) // 3
+    l = r * b - comb
+    
+    return str(l) + "L" + ["", str(comb) + "M" + str(comb) + "S"][comb != 0]
